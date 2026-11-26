@@ -49,13 +49,12 @@
 
   /* Header */
   header {
-    background: var(--white);
+    background: rgba(255,255,255,0.95);
     border-bottom: 1px solid var(--gray-300);
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(12px);
-    background: rgba(255,255,255,0.85);
   }
 .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -102,8 +101,8 @@
     color: var(--white);
     padding: 70px 0 50px;
   }
-.job-hero h1 { font-size: 42px; margin-bottom: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -1px; }
-.job-hero.company { font-size: 22px; opacity: 0.95; margin-bottom: 24px; font-weight: 500; }
+.job-hero h1 { font-size: 42px; margin-bottom: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -1px; overflow-wrap: break-word; word-break: break-word; }
+.job-hero .company { font-size: 22px; opacity: 0.95; margin-bottom: 24px; font-weight: 500; overflow-wrap: break-word; }
 
 .job-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .meta-badge {
@@ -123,6 +122,7 @@
     font-size: 18px;
     font-weight: 700;
     box-shadow: var(--shadow-md);
+    overflow-wrap: break-word;
   }
 
   /* Main Content */
@@ -131,7 +131,9 @@
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 30px;
+    min-width: 0;
   }
+.grid > div { min-width: 0; }
 
 .job-card {
     background: var(--white);
@@ -140,12 +142,14 @@
     padding: 40px;
     margin-bottom: 24px;
     box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 .job-card h2 {
     font-size: 26px;
     color: var(--blue-dark);
     margin-bottom: 20px;
     font-weight: 700;
+    overflow-wrap: break-word;
   }
 .job-card h3 {
     font-size: 20px;
@@ -154,7 +158,7 @@
     font-weight: 700;
   }
 
-.job-description { color: var(--gray-700); font-size: 16px; line-height: 1.9; }
+.job-description { color: var(--gray-700); font-size: 16px; line-height: 1.9; overflow-wrap: break-word; word-break: break-word; }
 .job-description p { margin-bottom: 18px; }
 .job-description ul { margin: 16px 0; padding-left: 24px; }
 .job-description li { margin-bottom: 10px; }
@@ -177,13 +181,14 @@
 .info-row {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
     padding: 12px 0;
     border-bottom: 1px solid var(--gray-100);
     font-size: 15px;
   }
 .info-row:last-child { border-bottom: none; }
-.info-label { color: var(--gray-500); font-weight: 500; }
-.info-value { color: var(--gray-900); font-weight: 600; }
+.info-label { color: var(--gray-500); font-weight: 500; flex-shrink: 0; }
+.info-value { color: var(--gray-900); font-weight: 600; text-align: right; overflow-wrap: break-word; }
 
 .tag-list {
     display: flex;
@@ -202,7 +207,7 @@
 
   /* Apply Section */
 .apply-section { text-align: center; padding: 30px 0; }
-.apply-section.btn { font-size: 17px; padding: 16px 48px; }
+.apply-section .btn { font-size: 17px; padding: 16px 48px; }
 .trust-badge {
     display: flex;
     align-items: center;
@@ -236,8 +241,8 @@
     padding: 60px 0 35px;
     margin-top: 80px;
   }
-.footer-simple { text-align: center; }
-.footer-simple a { color: var(--gray-300); text-decoration: none; margin: 0 15px; transition: color 0.2s; }
+.footer-simple { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; text-align: center; }
+.footer-simple a { color: var(--gray-300); text-decoration: none; margin: 0; transition: color 0.2s; }
 .footer-simple a:hover { color: var(--blue-cloud); }
 .footer-bottom {
     border-top: 1px solid var(--gray-700);
@@ -254,12 +259,10 @@
   @media (max-width: 968px) {
   .grid { grid-template-columns: 1fr; }
   .sidebar-card { position: static; }
-  }
-  @media (max-width: 768px) {
-    nav { display: none; }
+  nav { display: none; }
   .job-hero h1 { font-size: 30px; }
   .job-card { padding: 28px 24px; }
-  .apply-section.btn { width: 100%; }
+  .apply-section .btn { width: 100%; }
   }
   </style>
   <!-- ADDED ONLY: Force Social Bar to stick to top -->
@@ -322,17 +325,13 @@ const jobSlug = urlParams.get('job');
 
 function formatDescription(text) {
   if (!text) return '<p>No description available.</p>';
-  text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  text = text.replace(/\r\n\r\n|\n\n/g, '</p><p>');
-  text = text.replace(/\r\n|\n/g, '<br>');
-  text = text.replace(/•\s/g, '<li>');
-  text = text.replace(/-\s/g, '<li>');
-  text = text.replace(/<li>/g, '<ul><li>');
-  text = text.replace(/<\/li>(?!<li>)/g, '</li></ul>');
-  if (!text.startsWith('<p>')) {
-    text = '<p>' + text + '</p>';
-  }
-  return text;
+  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.split(/\n\s*\n/).map(p => {
+    const lines = p.split('\n').filter(l => l.trim());
+    const isList = lines.length > 1 && lines.every(l => /^(\•|-|\*)\s/.test(l.trim()));
+    if (isList) return '<ul>' + lines.map(l => `<li>${l.trim().replace(/^(\•|-|\*)\s/, '')}</li>`).join('') + '</ul>';
+    return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+  }).join('');
 }
 
 async function loadJob() {
