@@ -256,6 +256,32 @@
 .loading { text-align: center; padding: 100px 0; color: var(--gray-500); font-size: 18px; }
 .error { text-align: center; padding: 100px 0; color: #dc2626; font-size: 18px; }
 
+  /* GOLVIRAL BANNER - SMALL, LIGHT DARK BLUE, 15SEC LOOP */
+  .golviral-banner{ display:block; text-decoration:none; max-width:1100px; margin:14px auto 0; padding:0 20px; }
+  .golviral-inner{ position:relative; overflow:hidden; background:linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%); border-radius:12px; box-shadow:0 4px 12px rgba(30,58,138,.25); display:flex; align-items:center; gap:12px; padding:8px 12px; min-height:72px; }
+  .golviral-logo{ width:46px; height:46px; flex-shrink:0; border-radius:10px; background:#fff; object-fit:contain; padding:3px; }
+  .golviral-text{ flex:1; min-width:0; }
+  .golviral-intro{ font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:#bfdbfe; margin:0 0 1px; }
+  .golviral-text h3{ font-size:17px; line-height:1.2; color:#fff; margin:0; font-weight:800; }
+  .golviral-caption{ font-size:12px; color:#dbeafe; margin:2px 0 0; }
+  .golviral-cta{ background:#fff; color:#1e3a8a !important; font-weight:800; font-size:13px; padding:9px 16px; border-radius:999px; white-space:nowrap; flex-shrink:0; position:relative; overflow:hidden; }
+  .golviral-cta::after{ content:""; position:absolute; top:0; left:-80%; width:50%; height:100%; background:linear-gradient(90deg, transparent, rgba(59,130,246,.35), transparent); animation:golShine 3s linear infinite; }
+  @keyframes golShine{ to{ left:130%; } }
+  .golviral-stage{ width:150px; height:56px; flex-shrink:0; position:relative; overflow:hidden; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:10px; }
+  .golviral-stage svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .golviral-scene{ opacity:0; animation:golScene 15s linear infinite; }
+  .golviral-scene.s2{ animation-delay:5s; }
+  .golviral-scene.s3{ animation-delay:10s; }
+  @keyframes golScene{ 0%{ opacity:0; transform:translateY(6px); } 3%{ opacity:1; transform:translateY(0); } 30%{ opacity:1; } 33%{ opacity:0; } 100%{ opacity:0; } }
+  .golviral-bubble{ animation:golBubble 1.2s ease-in-out infinite alternate; transform-origin:center; }
+  .golviral-heart{ animation:golPop 1s ease-in-out infinite alternate; transform-origin:center; }
+  .golviral-coin{ animation:golCoin 1s ease-in-out infinite alternate; }
+  @keyframes golBubble{ from{ transform:scale(.94); } to{ transform:scale(1.05); } }
+  @keyframes golPop{ from{ transform:scale(.9); } to{ transform:scale(1.12); } }
+  @keyframes golCoin{ from{ transform:translateY(0); } to{ transform:translateY(-3px); } }
+  .golviral-progress{ position:absolute; left:0; bottom:0; height:2px; background:#fff; width:0; animation:golBar 15s linear infinite; }
+  @keyframes golBar{ from{ width:0; } to{ width:100%; } }
+
   @media (max-width: 968px) {
   .grid { grid-template-columns: 1fr; }
   .sidebar-card { position: static; }
@@ -263,6 +289,11 @@
   .job-hero h1 { font-size: 30px; }
   .job-card { padding: 28px 24px; }
   .apply-section .btn { width: 100%; }
+  .golviral-inner{ flex-wrap:wrap; justify-content:center; text-align:center; padding:10px; }
+  .golviral-stage{ width:100%; order:3; }
+  .golviral-text{ width:100%; order:2; }
+  .golviral-cta{ width:100%; text-align:center; order:4; }
+  .golviral-text h3{ font-size:16px; }
   }
   </style>
   <!-- ADDED ONLY: Force Social Bar to stick to top -->
@@ -289,6 +320,75 @@
 </div>
 </div>
 </header>
+
+<!-- GOLVIRAL BANNER - GIRL INTRODUCING GOLVIRAL, NO STICK BODY, SVG ONLY -->
+<a href="https://golviral.com/auth" target="_blank" rel="sponsored noopener" class="golviral-banner">
+  <div class="golviral-inner">
+    <img src="https://golviral.com/icon-192.png" alt="GolViral" class="golviral-logo">
+    <div class="golviral-text">
+      <p class="golviral-intro">Turn your videos into cash</p>
+      <h3>GolViral - Post. Go Viral. Get Paid.</h3>
+      <p class="golviral-caption">Get 15,000 Free Credit. Sign up here.</p>
+    </div>
+    <div class="golviral-stage">
+      <!-- SCENE 1: GIRL INTRODUCING GOLVIRAL (0-5s) - FULL GIRL, NO STICK LINES -->
+      <svg class="golviral-scene s1" viewBox="0 0 150 56">
+        <!-- Hair back -->
+        <ellipse cx="26" cy="20" rx="13" ry="16" fill="#3f1d0a"/>
+        <!-- Dress / body - solid shape, not stick -->
+        <path d="M14 52 L20 30 Q26 26 32 30 L38 52 Q26 56 14 52 Z" fill="#f472b6"/>
+        <!-- Neck -->
+        <rect x="22" y="26" width="8" height="6" rx="2" fill="#fda4af"/>
+        <!-- Face -->
+        <circle cx="26" cy="17" r="11" fill="#fda4af"/>
+        <!-- Hair front -->
+        <path d="M15 16 Q15 4 26 4 Q37 4 37 16 Q37 18 35 18 Q35 10 26 10 Q17 10 17 18 Q15 18 15 16 Z" fill="#3f1d0a"/>
+        <!-- Eyes + smile -->
+        <circle cx="22" cy="17" r="1.4" fill="#0f172a"/><circle cx="30" cy="17" r="1.4" fill="#0f172a"/>
+        <path d="M23 22 Q26 24.5 29 22" stroke="#0f172a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- Arm - thick shape pointing to GolViral -->
+        <path d="M32 34 Q44 32 48 28 L50 33 Q42 38 33 39 Z" fill="#fda4af"/>
+        <!-- GolViral phone she is introducing -->
+        <rect x="62" y="8" width="30" height="40" rx="6" fill="#fff"/>
+        <rect x="62" y="8" width="30" height="10" rx="6" fill="#1e3a8a"/>
+        <circle cx="77" cy="28" r="6" fill="#3b82f6"/>
+        <rect x="68" y="38" width="18" height="3" rx="1.5" fill="#94a3b8"/>
+        <g class="golviral-bubble">
+          <rect x="96" y="8" width="48" height="18" rx="6" fill="#fff"/>
+          <path d="M100 26 L96 32 L106 26 Z" fill="#fff"/>
+          <text x="101" y="20" font-size="7" font-weight="800" fill="#1e3a8a">MEET GOLVIRAL</text>
+        </g>
+        <text x="62" y="54" font-size="7" font-weight="800" fill="#fff">INTRODUCING GOLVIRAL</text>
+      </svg>
+      <!-- SCENE 2: GOES VIRAL - SVG HEART + CHART (5-10s) -->
+      <svg class="golviral-scene s2" viewBox="0 0 150 56">
+        <path class="golviral-heart" d="M38 32 C30 22 18 26 20 34 C22 41 30 44 38 50 C46 44 54 41 56 34 C58 26 46 22 38 32 Z" fill="#fff"/>
+        <path d="M70 42 L84 30 L96 36 L112 18" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="112" cy="18" r="3" fill="#facc15"/>
+        <text x="28" y="52" font-size="8" font-weight="800" fill="#fff">88K VIEWS + LIKES</text>
+      </svg>
+      <!-- SCENE 3: GET PAID - GIRL + SVG COIN (10-15s) -->
+      <svg class="golviral-scene s3" viewBox="0 0 150 56">
+        <ellipse cx="26" cy="20" rx="13" ry="16" fill="#3f1d0a"/>
+        <path d="M14 52 L20 30 Q26 26 32 30 L38 52 Q26 56 14 52 Z" fill="#f472b6"/>
+        <rect x="22" y="26" width="8" height="6" rx="2" fill="#fda4af"/>
+        <circle cx="26" cy="17" r="11" fill="#fda4af"/>
+        <path d="M15 16 Q15 4 26 4 Q37 4 37 16 Q37 18 35 18 Q35 10 26 10 Q17 10 17 18 Q15 18 15 16 Z" fill="#3f1d0a"/>
+        <circle cx="22" cy="17" r="1.4" fill="#0f172a"/><circle cx="30" cy="17" r="1.4" fill="#0f172a"/>
+        <path d="M23 22 Q26 24.5 29 22" stroke="#0f172a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M32 34 Q44 32 48 28 L50 33 Q42 38 33 39 Z" fill="#fda4af"/>
+        <g class="golviral-coin">
+          <circle cx="102" cy="24" r="14" fill="#facc15"/>
+          <text x="97" y="29" font-size="14" font-weight="800" fill="#1e3a8a">$</text>
+        </g>
+        <text x="62" y="50" font-size="8" font-weight="800" fill="#fff">EARN $8 - $15</text>
+      </svg>
+      <div class="golviral-progress"></div>
+    </div>
+    <span class="golviral-cta">Sign Up Now</span>
+  </div>
+</a>
+<!-- END GOLVIRAL BANNER -->
 
 <div id="job-content" class="loading">Loading job details...</div>
 
